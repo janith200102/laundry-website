@@ -1,0 +1,422 @@
+/* =========================================
+   1. GENERAL STYLES (මූලික සැකසුම්)
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary: #0f172a;   /* Navy Blue */
+    --gold: #d4af37;      /* Gold Color */
+    --light: #f8fafc;
+    --dark: #1e293b;
+    --text-gray: #64748b;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden; /* තිරයෙන් පිටතට යාම වළක්වයි */
+    background-color: var(--light);
+    color: var(--dark);
+}
+
+/* =========================================
+   2. NAVIGATION BAR (මෙනු එක)
+   ========================================= */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: white;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.logo h2 {
+    color: var(--primary);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 30px; /* ලිංක් අතර පරතරය */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 500;
+    transition: 0.3s;
+    font-size: 16px;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+/* Contact Button Styling */
+.btn-contact {
+    background: var(--primary);
+    color: white !important;
+    padding: 10px 25px;
+    border-radius: 50px;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.btn-contact:hover {
+    background: var(--gold);
+}
+
+.hamburger {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* =========================================
+   3. HERO SECTION (මුල් කොටස)
+   ========================================= */
+header {
+    height: 100vh;
+    /* Hero Image */
+    background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('hero-bg.png') no-repeat center center/cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background-attachment: fixed;
+    margin-top: 60px; /* Navbar එකට යට නොවෙන්න */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    color: #e2e8f0;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 15px 35px;
+    margin: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: var(--gold);
+    color: var(--primary);
+}
+
+.secondary-btn {
+    border: 2px solid white;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: white;
+}
+
+.secondary-btn:hover {
+    background: white;
+    color: var(--primary);
+}
+
+/* =========================================
+   4. SECTIONS (පොදු)
+   ========================================= */
+.section {
+    padding: 80px 5%;
+}
+
+.bg-light {
+    background-color: #f1f5f9;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 50px;
+    color: var(--primary);
+}
+
+/* =========================================
+   5. ABOUT SECTION
+   ========================================= */
+.about-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.about-text {
+    flex: 1;
+    min-width: 300px;
+}
+
+.about-text h4 {
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.about-text h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: var(--primary);
+}
+
+.about-text p {
+    color: var(--text-gray);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.features-list li {
+    list-style: none;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    color: var(--dark);
+}
+
+.features-list i {
+    color: var(--gold);
+    margin-right: 10px;
+}
+
+.about-img {
+    flex: 1;
+    min-width: 300px;
+}
+
+.about-img img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* =========================================
+   6. PRODUCTS SECTION
+   ========================================= */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.card-content p {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* =========================================
+   7. CONTACT SECTION (ඔයාගේ පාට නැති වුන කොටස)
+   ========================================= */
+.dark-section {
+    background-color: var(--primary); /* Navy Blue Background */
+    color: white;
+}
+
+.text-white {
+    color: white;
+}
+
+.contact-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    text-align: center;
+}
+
+.info-box {
+    background: rgba(255,255,255,0.05);
+    padding: 30px;
+    border-radius: 10px;
+    width: 300px;
+    transition: 0.3s;
+}
+
+.info-box:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.info-box i {
+    font-size: 25px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.info-box h3 {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.info-box p, .info-box a {
+    color: #cbd5e1;
+    text-decoration: none;
+    line-height: 1.6;
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   8. FOOTER
+   ========================================= */
+footer {
+    background: #020617;
+    color: #64748b;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.8rem;
+}
+
+/* =========================================
+   ANIMATIONS (Scroll Reveal)
+   ========================================= */
+
+/* Initial State: Hidden and moved down */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px); /* Moves element down by 50px */
+    transition: all 1s ease-out; /* Smooth transition duration */
+}
+
+/* Active State: Visible and back to original position */
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Delays for Staggered Effect (One by one) */
+.delay-1 { transition-delay: 0.2s; }
+.delay-2 { transition-delay: 0.4s; }
+.delay-3 { transition-delay: 0.6s; }
+}
+
+/* =========================================
+   10. MOBILE RESPONSIVE
+   ========================================= */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none; /* Mobile Menu Logic if needed */
+    }
+    .hamburger {
+        display: block;
+        color: var(--primary);
+    }
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    .contact-info {
+        flex-direction: column;
+        align-items: center;
+    }
+/* =========================================
+   FORCE VISIBLE BUBBLES (High Contrast Bubbles)
+   ========================================= */
+
+.bubbles-container {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    bottom: 0;
+    left: 0;
+    z-index: 10000; /* On top of everything */
+    pointer-events: none; /* Allows clicking through bubbles */
+}
+
+.bubbles-container span {
+    position: absolute;
+    bottom: -50px;
+    width: 30px;
+    height: 30px;
+    background: rgba(15, 23, 42, 0.2); /* Light blue background */
+    border: 2px solid #0f172a; /* Dark blue border */
+    border-radius: 50%;
+    animation: floatUp 10s linear infinite;
+    opacity: 0; /* Initially invisible */
+}
+
+/* Gold Colored Bubbles */
+.bubbles-container span:nth-child(even) {
+    border-color: #d4af37; /* Gold Border */
+    background: rgba(212, 175, 55, 0.2);
+}
+
+/* Animation Timing & Position */
+.bubbles-container span:nth-child(1) { left: 10%; width: 40px; height: 40px; animation-duration: 8s; }
+.bubbles-container span:nth-child(2) { left: 20%; width: 20px; height: 20px; animation-duration: 12s; animation-delay: 1s; }
+.bubbles-container span:nth-child(3) { left: 35%; width: 50px; height: 50px; animation-duration: 10s; animation-delay: 2s; }
+.bubbles-container span:nth-child(4) { left: 50%; width: 15px; height: 15px; animation-duration: 15s; animation-delay: 0s; }
+.bubbles-container span:nth-child(5) { left: 65%; width: 35px; height: 35px; animation-duration: 9s; animation-delay: 1s; }
+.bubbles-container span:nth-child(6) { left: 80%; width: 25px; height: 25px; animation
+}
+}
